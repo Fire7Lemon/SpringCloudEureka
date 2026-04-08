@@ -1,0 +1,17 @@
+server:
+  port: 18001
+
+spring:
+  application:
+    name: "eureka-service" # 服务名称
+
+eureka:
+  instance:
+    hostname: eurekaServer18001
+  server:
+    enable-self-preservation: false # 关闭自我保护模式，避免在服务实例过少时无法注册和发现服务
+  client:
+    register-with-eureka: false # 不向注册中心注册自己
+    fetch-registry: false # 从注册中心获取服务列表
+    service-url:
+        defaultZone: "http://eurekaServer18000:18000/eureka/,http://eurekaServer18001:18001/eureka/, http://eurekaServer18002:18002/eureka/" # 服务注册中心服务地址，应该与服务注册中心的地址一致
