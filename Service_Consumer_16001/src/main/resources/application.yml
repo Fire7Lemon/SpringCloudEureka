@@ -19,3 +19,48 @@ eureka:
     service-url:
       defaultZone: http://localhost:18000/eureka/      # 服务注册中心服务地址，应该与服务注册中心的地址一致      # 服务注册中心服务地址，应该与服务注册中心的地址一致
 
+resilience4j:
+  circuitbreaker:
+    instances:
+      circuitBreakerA:
+        failure-rate-threshold: 30
+        sliding-window-type: TIME_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+        wait-duration-in-open-state: 5s
+        permitted-number-of-calls-in-half-open-state: 3
+      circuitBreakerB:
+        failure-rate-threshold: 50
+        slow-call-rate-threshold: 30
+        slow-call-duration-threshold: 2s
+        sliding-window-type: TIME_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+        wait-duration-in-open-state: 5s
+        permitted-number-of-calls-in-half-open-state: 3
+  bulkhead:
+    instances:
+      bulkheadA:
+        max-concurrent-calls: 10
+        max-wait-duration: 20ms
+  ratelimiter:
+    instances:
+      rateLimiterA:
+        limit-refresh-period: 2s
+        limit-for-period: 5
+        timeout-duration: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,circuitbreakerevents,ratelimiterevents,bulkheadevents
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    io.github.resilience4j: INFO

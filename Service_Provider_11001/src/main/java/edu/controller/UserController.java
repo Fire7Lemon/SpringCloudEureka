@@ -68,4 +68,29 @@ public class UserController {
         user.setUserPassword(serverPort + ":notFound");
         return user;
     }
+
+    @GetMapping("/failure/{userId}")
+    public User failure(@PathVariable("userId") Integer userId) {
+        throw new RuntimeException(serverPort + ":failure");
+    }
+
+    @GetMapping("/slow/{userId}")
+    public User slow(@PathVariable("userId") Integer userId) throws InterruptedException {
+        Thread.sleep(2800);
+        User user = new User();
+        user.setUserId(userId);
+        user.setUserName(serverPort + ":slow" + userId);
+        user.setUserPassword(serverPort + ":slowPassword" + userId);
+        return user;
+    }
+
+    @GetMapping("/isolation/{userId}")
+    public User isolation(@PathVariable("userId") Integer userId) throws InterruptedException {
+        Thread.sleep(800);
+        User user = new User();
+        user.setUserId(userId);
+        user.setUserName(serverPort + ":isolation" + userId);
+        user.setUserPassword(serverPort + ":isolationPassword" + userId);
+        return user;
+    }
 }

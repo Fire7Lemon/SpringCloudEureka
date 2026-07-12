@@ -15,6 +15,15 @@ public interface UserFeignClient {
     @PutMapping("/user/updateUser")
     User updateUser(@RequestBody User user);
 
-    @DeleteMapping("/user/deleteUser/{userId}")
+    @DeleteMapping("/deleteUser/{userId}")
     User deleteUser(@PathVariable("userId") Integer userId);
+
+    @GetMapping("/user/failure/{userId}")
+    User failure(@PathVariable("userId") Integer userId);
+
+    @GetMapping("/user/slow/{userId}")
+    User slow(@PathVariable("userId") Integer userId);
+
+    @GetMapping("/user/isolation/{userId}")
+    User isolation(@PathVariable("userId") Integer userId);
 }
