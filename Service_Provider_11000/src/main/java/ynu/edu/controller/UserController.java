@@ -2,6 +2,7 @@ package ynu.edu.controller;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
+import ynu.edu.config.ExperimentConfig;
 import ynu.edu.entity.User;
 
 import java.util.Map;
@@ -14,6 +15,12 @@ public class UserController {
 
     @Value("${server.port}")
     private String serverPort;
+
+    private final ExperimentConfig experimentConfig;
+
+    public UserController(ExperimentConfig experimentConfig) {
+        this.experimentConfig = experimentConfig;
+    }
 
     static {
         User defaultUser = new User();
@@ -92,5 +99,10 @@ public class UserController {
         user.setUserName(serverPort + ":isolation" + userId);
         user.setUserPassword(serverPort + ":isolationPassword" + userId);
         return user;
+    }
+
+    @GetMapping("/config")
+    public Map<String, Object> config() {
+        return experimentConfig.currentConfig();
     }
 }

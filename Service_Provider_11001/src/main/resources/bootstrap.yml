@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: provider-service
+  profiles:
+    active: 11001
+  cloud:
+    config:
+      discovery:
+        enabled: true
+        service-id: config-service
+      fail-fast: true
+      label: main
+  config:
+    import: "optional:configserver:"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:18000/eureka/

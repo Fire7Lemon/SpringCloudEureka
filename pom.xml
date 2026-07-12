@@ -19,6 +19,9 @@
         <module>Eureka_Service_18002</module>
         <module>Service_Rule</module>
         <module>Gateway_Service_10010</module>
+        <module>Config_Service_15000</module>
+        <module>Config_Service_15001</module>
+        <module>Config_Service_15002</module>
     </modules>
 
     <properties>
